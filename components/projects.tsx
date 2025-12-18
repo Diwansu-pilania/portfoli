@@ -6,12 +6,41 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Github, ExternalLink, ChevronRight } from "lucide-react"
 
+interface Project {
+  id: number
+  title: string
+  description: string
+  image: string
+  category: string
+  technologies: string[]
+  githubLink?: string
+  demoLink?: string
+  features: string[]
+}
+
 export default function Projects() {
   const [activeTab, setActiveTab] = useState("all")
 
   const projects = [
     {
       id: 1,
+      title: "Licence Plate Detection",
+      description:
+        "Developed a real-time License Plate Recognition system using a YOLO-based model integrated with IP webcams for live video stream processing and vehicle identification.",
+      image: "https://i.postimg.cc/KYT4HSfW/Screenshot-2025-12-19-004758.png",
+      category: "deep-learning",
+      technologies: ["Python", "YOLO", "OpenCV"],
+      githubLink: "https://github.com/Diwansu-pilania/Licence-Plate-detection",
+      demoLink: "https://kaggle.com/",
+      features: [
+        "Developed a real-time license plate recognition system using a deep learning model",
+        "Integrated IP webcam streams for live vehicle detection and plate reading",
+        "Implemented end-to-end pipeline from video capture to text extraction",
+        "Designed the system for scalability across multiple camera sources",
+      ],
+    },
+    {
+      id: 5,
       title: "Handwritten Digit Recognition",
       description:
         "A deep learning model using Convolutional Neural Networks to classify handwritten digits with high accuracy.",
@@ -142,7 +171,12 @@ export default function Projects() {
   )
 }
 
-function ProjectCard({ project, index }) {
+interface ProjectCardProps {
+  project: Project
+  index: number
+}
+
+function ProjectCard({ project, index }: ProjectCardProps) {
   const [isFlipped, setIsFlipped] = useState(false)
 
   return (
@@ -176,7 +210,7 @@ function ProjectCard({ project, index }) {
             <p className="text-gray-400 line-clamp-3">{project.description}</p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              {project.technologies.map((tech, i) => (
+              {project.technologies.map((tech: string, i: number) => (
                 <span key={i} className="px-2 py-1 text-xs font-medium bg-blue-900/30 text-blue-300 rounded-md">
                   {tech}
                 </span>
@@ -198,7 +232,7 @@ function ProjectCard({ project, index }) {
             <div className="flex-grow space-y-4">
               <h4 className="text-blue-400 font-medium">Key Features:</h4>
               <ul className="space-y-2 text-gray-300">
-                {project.features.map((feature, i) => (
+                {project.features.map((feature: string, i: number) => (
                   <li key={i} className="flex items-start">
                     <span className="text-purple-400 mr-2">•</span>
                     <span>{feature}</span>
